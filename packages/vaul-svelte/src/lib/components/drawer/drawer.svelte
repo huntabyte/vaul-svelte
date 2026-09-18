@@ -98,6 +98,14 @@
 		animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
 	}
 
+	/* Keep the closed drawer/overlay at the end of their exit keyframes until Presence
+	   unmounts them. Without `forwards`, transform/opacity snap back to the open values
+	   when the animation ends, and the node is painted at its open position for one frame. */
+	:global([data-vaul-drawer][data-state="closed"]),
+	:global([data-vaul-overlay][data-state="closed"]) {
+		animation-fill-mode: forwards;
+	}
+
 	:global(
 			[data-vaul-drawer][data-vaul-snap-points="false"][data-vaul-drawer-direction="bottom"][data-state="open"]
 		) {
