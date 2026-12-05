@@ -141,7 +141,7 @@ export type DrawerHandleProps = DrawerHandlePropsWithoutHTML &
 	Without<BitsPrimitiveDivAttributes, DrawerHandlePropsWithoutHTML>;
 
 export type DrawerContentPropsWithoutHTML = WithChildren<
-	WithoutChildrenOrChild<Omit<DialogContentPropsWithoutHTML, "preventScroll">>
+	WithoutChildrenOrChild<DialogContentPropsWithoutHTML>
 >;
 
 export type DrawerContentProps = DrawerContentPropsWithoutHTML &

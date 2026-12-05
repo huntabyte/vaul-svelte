@@ -673,13 +673,6 @@ export function useDrawerRoot(opts: UseDrawerRootProps) {
 
 	function handleOpenChange(o: boolean) {
 		opts.onOpenChange.current?.(o);
-		if (o && !opts.nested.current) {
-			bodyStyles = document.body.style.cssText;
-		} else if (!o && !opts.nested.current) {
-			afterSleep(TRANSITIONS.DURATION * 1000, () => {
-				document.body.style.cssText = bodyStyles;
-			});
-		}
 
 		if (!o && !opts.nested.current) {
 			restorePositionSetting();
@@ -688,6 +681,16 @@ export function useDrawerRoot(opts: UseDrawerRootProps) {
 		setTimeout(() => {
 			opts.onAnimationEnd.current?.(o);
 		}, TRANSITIONS.DURATION * 1000);
+
+		if (opts.noBodyStyles.current) return;
+
+		if (o && !opts.nested.current) {
+			bodyStyles = document.body.style.cssText;
+		} else if (!o && !opts.nested.current) {
+			afterSleep(TRANSITIONS.DURATION * 1000, () => {
+				document.body.style.cssText = bodyStyles;
+			});
+		}
 
 		if (o && !opts.modal.current) {
 			if (typeof window !== "undefined") {
@@ -706,7 +709,7 @@ export function useDrawerRoot(opts: UseDrawerRootProps) {
 	watch(
 		() => opts.modal.current,
 		() => {
-			if (!opts.modal.current) {
+			if (!opts.modal.current && !opts.noBodyStyles.current) {
 				window.requestAnimationFrame(() => {
 					document.body.style.pointerEvents = "auto";
 				});

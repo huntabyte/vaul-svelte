@@ -20,7 +20,10 @@ type DrawerPrimitiveContentProps = Pick<
 
 interface UseDrawerContentProps
 	extends WithRefProps,
-		ReadableBoxedValues<Required<DrawerPrimitiveContentProps>> {}
+		ReadableBoxedValues<Required<DrawerPrimitiveContentProps>>,
+		ReadableBoxedValues<{
+			preventScroll: boolean | undefined;
+		}> {}
 
 export function useDrawerContent(opts: UseDrawerContentProps) {
 	const ctx = DrawerContext.get();
@@ -185,7 +188,7 @@ export function useDrawerContent(opts: UseDrawerContentProps) {
 		onpointermove,
 		onpointerout,
 		oncontextmenu,
-		preventScroll: ctx.modal.current,
+		preventScroll: opts.preventScroll.current ?? ctx.modal.current,
 	});
 
 	return {
