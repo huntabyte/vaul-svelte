@@ -18,6 +18,7 @@
 		onpointerup = noop,
 		onpointerout = noop,
 		onpointermove = noop,
+		preventScroll,
 		children,
 		...restProps
 	}: WithChildren<WithoutChildrenOrChild<ContentProps>> = $props();
@@ -36,6 +37,7 @@
 		onpointerup: box.with(() => onpointerup ?? noop),
 		onOpenAutoFocus: box.with(() => onOpenAutoFocus),
 		onFocusOutside: box.with(() => onFocusOutside),
+		preventScroll: box.with(() => preventScroll),
 	});
 
 	const snapPointsOffset = $state.snapshot(contentState.ctx.snapPointsOffset);
